@@ -1,15 +1,18 @@
-# express
+### Cloned from 
 
-To install dependencies:
+https://github.com/100xdevs-cohort-3/k8s-manual-ingress
 
-```bash
-bun install
-```
-
-To run:
+### Build backend image and push to dockerhub
 
 ```bash
-bun run index.ts
+docker build -t devrvk/backend-db-express:v1 --platform=linux/amd64 .
 ```
 
-This project was created using `bun init` in bun v1.2.2. [Bun](https://bun.sh) is a fast all-in-one JavaScript runtime.
+```bash
+docker push devrvk/backend-db-express:v1
+```
+
+Check the image https://hub.docker.com/repository/docker/devrvk/backend-db-express
+
+tag is `v1`
+
