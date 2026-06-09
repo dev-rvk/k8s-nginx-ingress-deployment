@@ -7,19 +7,23 @@ data:
     events {
       worker_connections 1024;
     }
-    
+
     http {
       server {
         listen 80;
-        server_name k8s-backend.100xdevs.com;
-        
-        location / {
-          proxy_pass http://backend.default.svc.cluster.local:3000;
+
+        # /api/* → backend (strip the /api prefix)
+        location /api/ {
+          proxy_pass http://backend.backend-team.svc.cluster.local:3000/;
           proxy_http_version 1.1;
-          proxy_set_header Upgrade $http_upgrade;
-          proxy_set_header Connection 'upgrade';
           proxy_set_header Host $host;
-          proxy_cache_bypass $http_upgrade;
+        }
+
+        # everything else → frontend
+        location / {
+          proxy_pass http://frontend.frontend-team.svc.cluster.local:3000;
+          proxy_http_version 1.1;
+          proxy_set_header Host $host;
         }
       }
     }
